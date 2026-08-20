@@ -1,0 +1,36 @@
+.page {
+  background-color: #f6f6f7;
+  min-height: 100vh;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.container {
+  max-width: 659px;
+  padding: 0;
+}
+
+.content {
+  gap: 16px;
+}
+
+.description {
+  background-color: white;
+  padding: 24px;
+  gap: 16px;
+}
+
+.companyTitle {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.vacancyTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.text {
+  font-size: 16px;
+  font-weight: 400;
+}
