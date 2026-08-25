@@ -20,7 +20,7 @@ export const JobList = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   return (
-    <Box w={659} mb={82}>
+    <Box w={659} mb={82} mt={24}>
       {isLoading && (
         <Center h="100vh">
           <Loader mb={300} />

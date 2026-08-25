@@ -6,6 +6,7 @@ import type { AppDispatch, RootState } from "../../store/index";
 import { JobCard } from "../../components/JobCard/JobCard";
 import { Box, Loader, Stack, Text, Container } from "@mantine/core";
 import styles from "./VacancyPage.module.css";
+import { NotFoundPage } from "../NotFoundPage/NotFoundPage";
 
 export const VacancyPage = () => {
   const { id } = useParams();
@@ -21,6 +22,10 @@ export const VacancyPage = () => {
 
     dispatch(fetchJobById(id));
   }, [dispatch, id]);
+
+  if (!id || Number.isNaN(Number(id))) {
+    return <NotFoundPage />;
+  }
 
   if (isLoading) {
     return <Loader />;

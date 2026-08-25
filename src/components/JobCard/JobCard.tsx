@@ -8,6 +8,12 @@ type Props = {
   showButton?: boolean;
 };
 
+const spaceLabels = {
+  office: "Офис",
+  remote: "Можно удаленно",
+  hybrid: "Гибрид",
+}
+
 export const JobCard = ({ job, showButton = true }: Props) => {
   const navigate = useNavigate();
   
@@ -37,7 +43,7 @@ export const JobCard = ({ job, showButton = true }: Props) => {
           <Text
             className={`${styles.space} ${styles[job.space]}`} 
           >
-            {job.space}
+            {spaceLabels[job.space]}
           </Text>
 
           <Text fz={16}>{job.city}</Text>

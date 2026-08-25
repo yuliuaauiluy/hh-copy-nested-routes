@@ -8,7 +8,6 @@ import {
   Pill,
 } from "@mantine/core";
 import { useState } from "react";
-import { CityFilter } from "../CityFilter/CityFilter";
 import { useSelector, useDispatch } from "react-redux";
 import type { AppDispatch, RootState } from "../../store/index";
 import {addSkill, removeSkill} from "../../store/jobsSlice" 
@@ -38,7 +37,7 @@ export const JobFilters = () => {
 
 
   return (
-    <Box w={317}>
+    <Box w={317} mt={60}>
       <Box bg="white" p={24} bdrs={12}>
         <Stack gap={12}>
           <Text>Ключевые навыки</Text>
@@ -68,9 +67,6 @@ export const JobFilters = () => {
             ))}
           </Group>
         </Stack>
-      </Box>
-      <Box bg="white" mt={10} p={24} bdrs={12}>
-        <CityFilter />
       </Box>
     </Box>
   );
