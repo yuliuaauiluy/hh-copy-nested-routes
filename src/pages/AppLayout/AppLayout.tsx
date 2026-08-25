@@ -4,7 +4,7 @@ import { Header } from "../../components/Header/Header";
 export const AppLayout = () => {
   return (
     <>
-      <Header />
+      <Header/>
       <Outlet />
     </>
   );

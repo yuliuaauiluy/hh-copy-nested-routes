@@ -1,0 +1,27 @@
+.page {
+  background-color: #f6f6f7;
+  min-height: 100vh;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.container {
+    width: 658px;
+  background-color: white;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.description {
+  gap: 16px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.text {
+  font-size: 16px;
+  font-weight: 400;
+}

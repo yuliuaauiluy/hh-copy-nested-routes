@@ -24,7 +24,7 @@ export const VacancyPage = () => {
   }, [dispatch, id]);
 
   if (!id || Number.isNaN(Number(id))) {
-    return <NotFoundPage />;
+    return <NotFoundPage/>;
   }
 
   if (isLoading) {

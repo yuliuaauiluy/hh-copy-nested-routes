@@ -1,3 +1,14 @@
 .boxHeader {
     box-shadow: 0 2px 22.5px 0 rgba(28, 29, 31, 0.05);
 }
+
+.link {
+  color: #868e96;
+  text-decoration: none;
+}
+
+.activeLink {
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+}
