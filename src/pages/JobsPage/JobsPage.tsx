@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../../store/index";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import {
   fetchJobs,
@@ -8,9 +8,8 @@ import {
   setCity,
   setSkills,
 } from "../../store/jobsSlice";
+
 import { JobList } from "../../components/JobList/JobList";
-
-
 import { useSearchParams } from "react-router-dom";
 
 type Props = {
@@ -19,41 +18,52 @@ type Props = {
 
 export const JobsPage = ({ city }: Props) => {
   const dispatch = useDispatch<AppDispatch>();
-  const filters = useSelector((state: RootState) => state.jobs.filters);
-  const [searchParams, setSearchParams] = useSearchParams();
+
+  const filters = useSelector(
+    (state: RootState) => state.jobs.filters,
+  );
+
+  const [searchParams] = useSearchParams();
 
   const search = searchParams.get("search") ?? "";
   const skillsParam = searchParams.get("skills") ?? "";
 
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
+
   useEffect(() => {
-    dispatch(setSearch(search));
+    const timeoutId = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 500);
+
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [search]);
+
+  useEffect(() => {
+    const skills = skillsParam
+      ? skillsParam.split(",")
+      : ["JavaScript", "React", "Redux", "Python"];
+
+    dispatch(setSearch(debouncedSearch));
     dispatch(setCity(city));
-    if (skillsParam) {
-      dispatch(setSkills(skillsParam.split(",")));
-    }
-  }, [dispatch, search, city, skillsParam]);
+    dispatch(setSkills(skills));
 
-  useEffect(() => {
-    setSearchParams({
-      search: filters.search,
-      skills: filters.skills.join(","),
-    });
-  }, [filters.search, filters.skills, setSearchParams]);
-
-  useEffect(() => {
     dispatch(
       fetchJobs({
         page: filters.page,
         city,
-        search: filters.search,
-        skills: filters.skills,
+        search: debouncedSearch,
+        skills,
       }),
     );
-  }, [dispatch, filters.page, city, filters.search, filters.skills]);
+  }, [
+    dispatch,
+    filters.page,
+    city,
+    debouncedSearch,
+    skillsParam,
+  ]);
 
-  return (
-    <>
-      <JobList />
-    </>
-  );
+  return <JobList />;
 };

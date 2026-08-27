@@ -10,7 +10,8 @@ import {
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import type { AppDispatch, RootState } from "../../store/index";
-import {addSkill, removeSkill} from "../../store/jobsSlice" 
+import { addSkill, removeSkill } from "../../store/jobsSlice";
+import { useSearchParams } from "react-router-dom";
 
 export const JobFilters = () => {
   const [skill, setSkill] = useState<string>("");
@@ -18,23 +19,46 @@ export const JobFilters = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   const skills = useSelector((state: RootState) => state.jobs.filters.skills);
+  const [, setSearchParams] = useSearchParams();
 
   const handleAddSkill = () => {
-    if (!skill.trim()) return;
+    const newSkill = skill.trim();
+    if (!newSkill) return;
+    if (skills.includes(newSkill)) return;
 
-    dispatch(addSkill(skill.trim()));
+    dispatch(addSkill(newSkill));
+
+    setSearchParams((params) => {
+      const newSkills = [...skills, newSkill];
+      params.set("skills", newSkills.join(","));
+      return params;
+    });
     setSkill("");
   };
+
+  const handleRemoveSkill = (item: string) => {
+    dispatch(removeSkill(item));
+
+    setSearchParams((params) => {
+      const newSkills = skills.filter((skill) => skill !== item);
+
+      if (newSkills.length > 0) {
+        params.set("skills", newSkills.join(","));
+      } else {
+        params.delete("skills");
+      }
+
+      return params;
+    });
+  };
+
   const handleOnKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter") {
       handleAddSkill();
     }
   };
 
-  const isLoading = useSelector(
-    (state: RootState) => state.jobs.isLoading,
-  );
-
+  const isLoading = useSelector((state: RootState) => state.jobs.isLoading);
 
   return (
     <Box w={317} mt={60}>
@@ -49,7 +73,11 @@ export const JobFilters = () => {
               onKeyDown={handleOnKeyDown}
               disabled={isLoading}
             />
-            <ActionIcon disabled={isLoading} variant="filled" onClick={handleAddSkill}>
+            <ActionIcon
+              disabled={isLoading}
+              variant="filled"
+              onClick={handleAddSkill}
+            >
               +
             </ActionIcon>
           </Group>
@@ -59,7 +87,7 @@ export const JobFilters = () => {
               <Pill
                 key={item}
                 withRemoveButton
-                onRemove={() => dispatch(removeSkill(item))}
+                onRemove={() => handleRemoveSkill(item)}
                 disabled={isLoading}
               >
                 {item}
